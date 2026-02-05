@@ -1,0 +1,10 @@
+{
+     "editor.quickSuggestions": {
+        "comments": false,
+        "strings": true,
+        "other": true
+    },
+    "cucumberautocomplete.steps": "tests/steps/*.step.ts",
+    "cucumberautocomplete.syncfeatures": "tests/steps/*.feature",
+    "cucumberautocomplete.strictGherkinCompletion": true
+}

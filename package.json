@@ -1,0 +1,33 @@
+{
+  "name": "playwright-dev-blog",
+  "version": "1.0.0",
+  "description": "Automation testing for dev blog project",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cucumber-js",
+    "home": "npx cucumber-js --tags @home",
+    "partial": "npx cucumber-js --tags @partial",
+    "report": "node ./support/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zigginator/playwright-dev-blog.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Zigginator/playwright-dev-blog/issues"
+  },
+  "homepage": "https://github.com/Zigginator/playwright-dev-blog#readme",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.5.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3",
+    "cucumber-html-reporter": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
