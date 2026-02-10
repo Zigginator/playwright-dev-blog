@@ -1,24 +1,27 @@
 # playwright-dev-blog
-Automation testing for dev blog project
+This repository is setup with the intention to be an easy to follow guide and introduction to Playwright and Cucumber. The intention is to empower you to be able to modify this repository for running tests on your own projects.
+Current implementation has test case examples for my personal dev blog project, to demonstrate ideal dir setup.
+
+Contributors are welcome!
 
 ![Static Badge](https://img.shields.io/badge/license-ISC-97CA00)
 
-***This README follows the set up of this project to better understand how playwright and cucumber work together***  
+***This README follows the set up of this project to better understand how Playwright and Cucumber work together***  
 
-## installation steps
+## Installation steps
 Install playwright
 ```
 npm init playwright@latest
 ```
 
-Once finished selecting the prompts for the above, install cucumber
+Once finished selecting the prompts for the above, install cucumber as dev dependency
 ```
-npm i @cucumber/cucumber
+npm i --save-dev @cucumber/cucumber
 ```
 
 Install ts-node and types/node as dev dependencies
 ```
-npm install --save-dev ts-node @types/node
+npm i --save-dev ts-node @types/node
 ```
 
 ## cucumber.json setup
@@ -80,7 +83,7 @@ Create dir for local vscode settings.json file and add this:
 ```
 This should work with the [Cucumber (Gherkin) Full Support](https://marketplace.visualstudio.com/items?itemName=alexkrechik.cucumberautocomplete) extension for proper autocomplete and step definition in feature files
 
-## world file setup
+## World file setup
 Before we write our `steps`, `features`, and `page` object files we should set up our cucumber `world` object.  
 The `world` object is the state management, it holds the context for that test scenario's variables and data between each step. For example with maintaining the logged in state for your test scenario.  
 
@@ -88,10 +91,10 @@ Setting this up correctly can be crucial in making sure we're prepared for test 
 
 Not that the project this is testing requires a complex test, that's keeping track of multiple pages. But it would have helped me in the past, and hopefully this can help someone else who runs into a similar situation.  
 
-### page object
+### Page object
 Set up of the page object (of type Page from '@playwright/test') is done in here for clean reference in test steps files.
 
-### hooks
+### Hooks
 To save repetitive code and by personalising your testing experience with additional functions per test: you can use Cucumber's Before and After hooks.
 
 In this project I have set up the hooks in the world.ts file. You can technically home these in their own hooks.ts file, or literally anywhere as Cucumber finds and calls these hooks at compile time (like how feature files work).
@@ -101,7 +104,7 @@ Benefits of the Before and After hooks are:
 - Manually starting and closing your sessions per scenario 
 - Call custom console.logs and other functions when tests start, finish or even fail. 
 
-## setup of Steps file
+## Setup of Steps file
 The Steps in Cucumber are responsible for the actions you intend to make for each scenario in the Features file.
 
 The `tests/steps` dir you made earlier is where your steps files will live.
@@ -111,7 +114,7 @@ step file name example
 example.step.ts
 ```
 
-## setup of Features file
+## Setup of Features file
 The Features file in Cucumber is responsible for the human readable test scenarios and their steps. The Gherkin syntax makes it easy for non technical team members to help write tests.
 
 The `tests/features` dir you made earlier is where your feature files will live.
@@ -121,7 +124,7 @@ feature file name example
 example.feature
 ```
 
-## reusable steps and dynamic values in tests
+## Reusable steps and dynamic values in tests
 You might be confused coming from a web dev background how the steps and features work together:
 
 ### Reusable steps
@@ -151,7 +154,7 @@ I have found this especially handy for actions (When tests), when you want to te
 
 String isn't the only parameter type you can use, you can use `word` (matches words with no whitespace), `int`, `float`, and more.  
 
-## running the test
+## Running the test
 - Use tag at top of feature file
 - Refer to that tag in your script thats called from package.json
 e.g.  
@@ -164,7 +167,7 @@ run using
     npm run home
 ```
 
-## generate report and custom report UI
+## Generate report and custom report UI
 ### Generating report
 Currently, in order to open your report you would have to open the cucumber-report.html file that's generated each time you run a test command. Either manually or through a custom script in your package.json.  
 This is currently configured in our `cucumber.json` file to create a `cucumber-report.html` and `cucumber-report.json` report files upon each test.  
@@ -175,11 +178,11 @@ I have found `cucumber-html-reporter` and `Allure` to be the best looking report
 What makes them accessible is that they represent the results in charts, and present and organise your results into collapsable accordions for further investigation.  
 As a result the UI is very user friendly.  
 
-### option a. Installing cucumber-html-reporter
+### Option A. Installing cucumber-html-reporter
 
 #### Install the package
 ```
-npm install cucumber-html-reporter --save-dev
+npm i --save-dev cucumber-html-reporter
 ```
 
 You get to choose between 4 themes `bootstrap`, `hierarchy`, `foundation`, and `simple`.  
@@ -215,7 +218,7 @@ var options = {
 - In my experience this file was kept in the `support` dir, so thats where I'll keep the `index.js` file in this project. Important to note as our `report` script in the package.json will need to know where it lives.  
 - Also remember to match the `jsonFile` and `output` dir values to what you have set it to in your `cucumber.json` file if you have changed it.  
 
-### option b. Installing Allure
+### Option B. Installing Allure
 [Follow installation steps here ](https://allurereport.org/docs/cucumberjs/)
 
 ### Generate report
@@ -229,7 +232,7 @@ Quick walkthrough for setting up .env on your project to test on different envir
 
 ### Install .env
 ```
-npm install --save-dev dotenv
+npm i --save-dev dotenv
 ```
 
 I have kept my `.env` file very simple containing two variables like this:
@@ -266,7 +269,7 @@ const base = process.env.BASE_URL;
 ```
 Feel free to look at the `tests/steps/Shared.step.ts` for the full implementation. But thats our .env setup, done!
 
-## fyi good a11y = good time
+## FYI good a11y = good time
 Not all projects are perfect, and will require some creativity to target the right element in your test steps.    
 To aid with this common issue Playwright has their own tool called playwright codegen.
 ```
